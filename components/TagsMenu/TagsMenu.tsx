@@ -5,7 +5,17 @@ import Link from 'next/link';
 import { NoteTag } from '@/types/note';
 
 // list of tegs for filter
-const tags: NoteTag[] = ['Work', 'Personal', 'Meeting', 'Shopping', 'Todo'];
+const tags: NoteTag[] = [
+  'Work',
+  'Personal',
+  'Meeting',
+  'Ideas',
+  'Travel',
+  'Finance',
+  'Health',
+  'Important',
+  'Todo',
+];
 
 export default function TagsMenu() {
   const [isOpen, setIsOpen] = useState(false);

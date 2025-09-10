@@ -1,5 +1,5 @@
-import { deleteNote } from '@/lib/api';
-import type { Note } from '../../types/note';
+import { deleteNote } from '@/lib/api/clientApi';
+import type { Note } from '@/types/note';
 import css from './NoteList.module.css';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
@@ -35,7 +35,9 @@ export default function NoteList({ notes }: NoteListProps) {
             <p className={css.content}>{note.content}</p>
             <div className={css.footer}>
               <span className={css.tag}>{note.tag}</span>
-              <Link href={`/notes/${note.id}`}>View Details</Link>
+              <Link href={`/notes/${note.id}`} className={css.fixLink}>
+                View Details
+              </Link>
               <div className={css.actions}>
                 <button
                   className={`${css.button} ${css.edit}`}

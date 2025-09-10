@@ -2,8 +2,8 @@ import { Formik, Form, Field, ErrorMessage, type FormikHelpers } from 'formik';
 import * as Yup from 'yup';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import css from './EditNoteForm.module.css';
-import type { Note } from '../../types/note';
-import { updateNote } from '@/lib/api';
+import type { Note, NoteTag } from '@/types/note.ts';
+import { updateNote } from '@/lib/api/clientApi';
 
 interface EditNoteFormProps {
   note: Note;
@@ -14,7 +14,7 @@ interface EditNoteFormProps {
 interface NoteFormValuesProps {
   title: string;
   content: string;
-  tag: 'Todo' | 'Work' | 'Personal' | 'Meeting' | 'Shopping';
+  tag: NoteTag;
 }
 
 const validationSchema = Yup.object({
@@ -24,7 +24,18 @@ const validationSchema = Yup.object({
     .required('Required'),
   content: Yup.string().max(500, 'Max 500 chars'),
   tag: Yup.string()
-    .oneOf(['Todo', 'Work', 'Personal', 'Meeting', 'Shopping'])
+    .oneOf([
+      'Todo',
+      'Work',
+      'Personal',
+      'Meeting',
+      'Shopping',
+      'Ideas',
+      'Travel',
+      'Finance',
+      'Important',
+      'Todo',
+    ])
     .required('Required'),
 });
 
@@ -95,6 +106,11 @@ export default function EditNoteForm({
               <option value="Personal">Personal</option>
               <option value="Meeting">Meeting</option>
               <option value="Shopping">Shopping</option>
+              <option value="Ideas">Ideas</option>
+              <option value="Travel">Travel</option>
+              <option value="Health">Health</option>
+              <option value="Important">Important</option>
+              <option value="Todo">Todo</option>
             </Field>
             <ErrorMessage name="tag" component="span" className={css.error} />
           </div>
