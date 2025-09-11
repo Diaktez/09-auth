@@ -1,14 +1,15 @@
 'use client';
 
-import AvatarPicker from '@/components/AvatarPicker/AvatarPicker';
 import css from './EditProfilePage.module.css';
 import { updateMe, getMe } from '@/lib/api/clientApi';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { useAuthStore } from '@/lib/store/authStore';
 
 export default function EditProfile() {
   const router = useRouter();
+  const setUser = useAuthStore(state => state.setUser);
 
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -26,7 +27,9 @@ export default function EditProfile() {
   const handleSave = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
-      await updateMe({ username: username, email: email });
+      const updatedUser = await updateMe({ username, email });
+      setUser(updatedUser);
+
       router.push('/profile'); // редірект на сторінку профілю після успіху
     } catch (error) {
       console.error('Error updating user:', error);

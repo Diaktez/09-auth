@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import css from './ProfilePage.module.css';
 import { getServerMe } from '@/lib/api/serverApi';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: 'Profile | NoteHub',
@@ -30,7 +31,7 @@ export default async function Profile() {
         </div>
 
         <div className={css.avatarWrapper}>
-          <img
+          <Image
             src={user.avatar ?? '/default-avatar.jpg'}
             alt="User Avatar"
             width={120}

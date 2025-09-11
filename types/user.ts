@@ -4,10 +4,7 @@ export type RegisterRequest = {
 };
 
 export type User = {
-  avatar: string;
-  id: string;
   email: string;
-  username?: string;
-  createdAt: Date;
-  updatedAt: Date;
+  username: string;
+  avatar: string;
 };

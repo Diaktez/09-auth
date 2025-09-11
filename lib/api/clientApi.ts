@@ -1,7 +1,6 @@
 import { Note, NoteTag } from '@/types/note';
 import { nextServer } from './api';
 import type { RegisterRequest, User } from '@/types/user';
-import axios from 'axios';
 
 export interface FetchNotesResponse {
   notes: Note[];
@@ -16,7 +15,6 @@ export interface FetchNotesParams {
   tag?: NoteTag;
 }
 
-// Функция регистрации нового пользователя
 export const register = async (data: RegisterRequest): Promise<User | null> => {
   try {
     const response = await nextServer.post<User>('/auth/register', data, {
@@ -63,7 +61,6 @@ export const updateMe = async (payload: UpdateUserRequest) => {
   return res.data;
 };
 
-// 📌 получить список заметок
 export async function fetchNotes(
   params: FetchNotesParams = {}
 ): Promise<FetchNotesResponse> {
@@ -76,13 +73,11 @@ export async function fetchNotes(
   return data;
 }
 
-// 📌 получить заметку по ID
 export async function fetchNoteById(id: string): Promise<Note> {
   const { data } = await nextServer.get<Note>(`notes/${id}`);
   return data;
 }
 
-// 📌 создать заметку
 export async function createNote(
   noteData: Pick<Note, 'title' | 'content' | 'tag'>
 ): Promise<Note> {
@@ -90,13 +85,11 @@ export async function createNote(
   return data;
 }
 
-// 📌 удалить заметку
 export async function deleteNote(noteId: string): Promise<Note> {
   const { data } = await nextServer.delete<Note>(`notes/${noteId}`);
   return data;
 }
 
-// 📌 обновить заметку
 export async function updateNote(
   noteId: string,
   noteData: Pick<Note, 'title' | 'content' | 'tag'>
